@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Hapus Produk{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h3 class="mb-1">Hapus Produk</h3>
+    <div class="text-muted">Konfirmasi sebelum menghapus data.</div>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'products:list' %}">Kembali</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="alert alert-warning mb-3">
+      Kamu yakin mau menghapus <strong>{{ product.name }}</strong>?
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Ya, hapus</button>
+      <a class="btn btn-outline-secondary" href="{% url 'products:list' %}">Batal</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

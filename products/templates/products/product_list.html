@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load money %}
+{% block title %}Produk - FastPrint{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <div>
+    <h3 class="mb-1">Daftar Produk</h3>
+    <div class="text-muted">
+      Menampilkan produk dengan status
+      <span class="badge text-bg-success">bisa dijual</span>
+      <span class="ms-2 text-muted">•</span>
+      <span class="ms-2">{{ products|length }} item</span>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'products:sync' %}">
+      Sync API
+    </a>
+    <a class="btn btn-primary" href="{% url 'products:create' %}">
+      + Tambah Produk
+    </a>
+  </div>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-8 col-md-6 col-lg-4">
+    <input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Cari nama / kategori...">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-secondary" type="submit">Cari</button>
+    <a class="btn btn-link" href="{% url 'products:list' %}">Reset</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Nama</th>
+          <th class="text-end">Harga</th>
+          <th>Kategori</th>
+          <th>Status</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td class="fw-semibold">{{ p.name }}</td>
+          <td class="text-end">{{ p.price|rupiah }}</td>
+          <td><span class="badge text-bg-secondary">{{ p.category.name }}</span></td>
+
+          {# Badge status dinamis #}
+          <td>
+            {% if p.status.name|lower == "bisa dijual" %}
+              <span class="badge text-bg-success">{{ p.status.name }}</span>
+            {% else %}
+              <span class="badge text-bg-warning">{{ p.status.name }}</span>
+            {% endif %}
+          </td>
+
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'products:edit' p.id %}">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'products:delete' p.id %}">Hapus</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-4">
+            Belum ada data. Tambahkan produk dulu.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
